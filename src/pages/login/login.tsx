@@ -3,52 +3,37 @@ import React from 'react'
 
 
 
-// Importa alguns componentes (elementos, peças, blocos, arquivo com coisas nele) prontos da biblioteca React Native.
-// Cada nome entre as chaves {} representa um componente diferente.
-//
-// Image
-// → Serve para mostrar imagens.
-//
-// StyleSheet
-// → Serve para criar estilos (cores, tamanhos, posições, etc.).
-//
-// Text
-// → Serve para mostrar textos na tela.
+// Importa componentes (elementos, peças, blocos, arquivo com coisas nele) prontos da biblioteca React Native.
+// Cada nome entre as chaves {} representa um componente diferente. Imagem, Estilo (cores, formas), Texto
 //
 // View
-// → Serve para criar uma área ou um bloco onde outros componentes ficam organizados.
+// → Serve para criar uma área ou um bloco
 //
 // "react-native" =  biblioteca principal do React Native.
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { Image, StyleSheet, Text, View, TouchableOpacity, TextInput } from 'react-native'
 
 
+//===============================================================================
+                       
+//                                ELEMENTOS
 
+//===============================================================================
 // Cria um componente chamado "login".
 //
-// "export" --> poderá ser utilizado em outros arquivos.
+// "export" --> utilizado em outros arquivos.
 //
-// "const"
-// Cria uma constante.
-//
-// const = variável, nome não pode ser reutilizado para guardar
+// const = uma variável que não varia, nome não pode ser reutilizado para guardar
 // outro valor.
-//
-// "login"
-// É o nome do componente.
-//
 // "()"
 // Indica que esta função não recebe parâmetros (padrão, medida, modelo).
 //
 // "=>"
-// É apenas uma forma mais curta de escrever funções.
+// Forma mais curta de escrever funções.
 //
 // const
 // - Constante
 // - Valor fixo
 //
-// Function
-// - Função
-// - Método (embora método tenha um significado diferente na programação)
 //
 export const login = () => {
   // Tudo que estiver dentro do return será desenhado
@@ -63,7 +48,7 @@ export const login = () => {
 
 
 
-    // "<>" Um Fragment. Serve para agrupar vários componentes
+    // O elemento "<>" do codigo é Um Fragment. Serve para agrupar vários componentes
     // sem criar uma View extra.
     //
     // Ele é invisível.
@@ -96,15 +81,30 @@ export const login = () => {
 
         <View style={estilos.container}>
 
-           {/* Quadrado vermelho */}
-            <View style={estilos.quadrado}/>
-
-            {/* Retângulo vermelho */}
-            <View style={estilos.retangulo}/>
+           {/* Quadrado vermelho --> Mudar para branco */}
+            {/* <View style={estilos.quadrado}/> */}
 
             <Image source={require('../../../assets/logo.svg')} />
             {/* <Image source={require('../../../../assets/logo.svg')} /> */}
             {/* <Image source={require('../../../assets/logo.svg')} /> */}
+
+            {/* Retângulo vermelho --> Mudar para branco */}
+            <View style={estilos.retangulo}>
+                <Text>Chama jussa</Text>
+                <Text>Gerenciamento de Ordens de Serviço</Text>
+                <View style={estilos.camposPreencher}>
+                  <View style={estilos.campoEmail}>
+                    <Text>E-Mail</Text>
+                    <TextInput/>
+                  </View>
+                  <View style={estilos.campoSenha}>
+                    <Text>Senha</Text>
+                    <TextInput/>
+                  </View>
+                </View>
+            </View>
+
+            
 
         </View>
 
@@ -119,36 +119,16 @@ export const login = () => {
 }
 
 
+//======================================================================
+                   
+//                                  ESTILOS
 
+//======================================================================
 // Exporta novamente o componente,
 // mas agora como exportação padrão (default export).
 //
 // Isso permite importar este componente
 // sem precisar usar chaves.
-//
-// Exemplo:
-//
-// import Login from './login'
-//
-// Em vez de:
-//
-// import { login } from './login'
-//
-// Sinônimos:
-//
-// padrão
-//
-// principal
-//
-// Antônimo:
-//
-// exportação nomeada
-//
-// Hiperônimo:
-//
-// exportação
-//
-// compartilhamento de módulo
 export default login
 
 const estilos = StyleSheet.create({
@@ -173,27 +153,31 @@ const estilos = StyleSheet.create({
     },
 
 
-    // Estilo do quadrado.
-    quadrado:{
+    // // Estilo do quadrado.
+    // quadrado:{
 
 
-        // Largura.
-        width:220,
+    //     // Largura.
+    //     width:220,
 
 
-        // Altura.
-        height:220,
+    //     // Altura.
+    //     height:220,
 
 
-        // Cor.
-        backgroundColor:"red",
+    //     // Cor.
+    //     backgroundColor:"white",
 
 
-        // Distância do topo.
-        marginTop:70
+    //     // Distância do topo.
+    //     marginTop:70
 
+    // },
+
+    camposPreencher:{
+        margin:10,
+        backgroundColor:"red"
     },
-
 
     // Estilo do retângulo.
     retangulo:{
@@ -208,13 +192,23 @@ const estilos = StyleSheet.create({
 
 
         // Cor.
-        backgroundColor:"red",
+        backgroundColor:"white",
 
 
         // Espaço entre o quadrado
         // e o retângulo.
         marginTop:15
 
-    }
+    },
+
+    campoEmail:{
+    width:"90%",
+    marginTop:20
+},
+
+campoSenha:{
+    width:"90%",
+    marginTop:15
+}
 
 })
