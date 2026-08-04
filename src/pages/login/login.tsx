@@ -96,9 +96,15 @@ export const login = () => {
 
         <View style={estilos.container}>
 
-           
+           {/* Quadrado vermelho */}
+            <View style={estilos.quadrado}/>
 
-            <Image source={require('../../../assets/imgs/logo.svg')}/>
+            {/* Retângulo vermelho */}
+            <View style={estilos.retangulo}/>
+
+            <Image source={require('../../../assets/logo.svg')} />
+            {/* <Image source={require('../../../../assets/logo.svg')} /> */}
+            {/* <Image source={require('../../../assets/logo.svg')} /> */}
 
         </View>
 
@@ -147,10 +153,67 @@ export default login
 
 const estilos = StyleSheet.create({
     container:{
-        backgroundColor: 'red',
-        flex: 1,
-        justifyContent: "center",
-        alignContent: "center"
+
+
+        // Ocupa toda a tela.
+        flex:1,
+
+
+        // Cor do fundo.
+        backgroundColor:"#d9d9d9",
+
+
+        // Centraliza horizontalmente.
+        alignItems:"center",
+
+
+        // Começa no topo.
+        justifyContent:"flex-start"
+
+    },
+
+
+    // Estilo do quadrado.
+    quadrado:{
+
+
+        // Largura.
+        width:220,
+
+
+        // Altura.
+        height:220,
+
+
+        // Cor.
+        backgroundColor:"red",
+
+
+        // Distância do topo.
+        marginTop:70
+
+    },
+
+
+    // Estilo do retângulo.
+    retangulo:{
+
+
+        // Largura.
+        width:320,
+
+
+        // Altura.
+        height:420,
+
+
+        // Cor.
+        backgroundColor:"red",
+
+
+        // Espaço entre o quadrado
+        // e o retângulo.
+        marginTop:15
 
     }
 
