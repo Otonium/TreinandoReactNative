@@ -45,9 +45,6 @@ export const login = () => {
   // - Comando
   // - Instrução
   return (
-
-
-
     // O elemento "<>" do codigo é Um Fragment. Serve para agrupar vários componentes
     // sem criar uma View extra.
     //
@@ -60,46 +57,43 @@ export const login = () => {
     
     
         {/*
-
-        View - Muito importante
-        A View funciona como uma área,
-        uma caixa,
-        um espaço de organização.
-
+        ///////////////////////////////////////////////////
+        | View - Muito importante
+        | A View funciona como uma área,
+        | uma caixa,
+        | um espaço de organização.
+        //////////////////////////////////////////////////    
         */}
         
-          {/* estilos.container
-            
-            "estilos" é o objeto criado mais abaixo.
-
-            "container" é um conjunto de configurações.
-
-            
-            O React Native pega todas essas configurações
-            e aplica nesta View. 
-          */}
+          {/*///////////////////////////////////////////////
+          | estilos.container
+          |  
+          |  "estilos" é o objeto criado mais abaixo.
+          |
+          | "container" é um conjunto de configurações.
+          |
+          | 
+          | O React Native pega todas essas configurações
+          | e aplica nesta View. 
+          ///////////////////////////////////////////////////*/}
 
         <View style={estilos.container}>
-
-           {/* Quadrado vermelho --> Mudar para branco */}
-            {/* <View style={estilos.quadrado}/> */}
-
+            {/*  Imagem do jussinha  */}
             <Image source={require('../../../assets/logo.svg')} />
-            {/* <Image source={require('../../../../assets/logo.svg')} /> */}
-            {/* <Image source={require('../../../assets/logo.svg')} /> */}
 
-            {/* Retângulo vermelho --> Mudar para branco */}
+            {/* Container principal */}
             <View style={estilos.retangulo}>
-                <Text>Chama jussa</Text>
-                <Text>Gerenciamento de Ordens de Serviço</Text>
+                <Text style={estilos.tituloContainer}>Chama jussa</Text>
+                <Text style={estilos.subTituloContainer}>Gerenciamento de Ordens de Serviço</Text>
+                {/*Container de campos*/}
                 <View style={estilos.camposPreencher}>
                   <View style={estilos.campoEmail}>
                     <Text>E-Mail</Text>
-                    <TextInput/>
+                    <TextInput style={estilos.input} placeholder="email@email.com" />
                   </View>
                   <View style={estilos.campoSenha}>
                     <Text>Senha</Text>
-                    <TextInput/>
+                    <TextInput style={estilos.input} placeholder="Digite sua senha" secureTextEntry={true}/>
                   </View>
                 </View>
             </View>
@@ -153,31 +147,7 @@ const estilos = StyleSheet.create({
     },
 
 
-    // // Estilo do quadrado.
-    // quadrado:{
 
-
-    //     // Largura.
-    //     width:220,
-
-
-    //     // Altura.
-    //     height:220,
-
-
-    //     // Cor.
-    //     backgroundColor:"white",
-
-
-    //     // Distância do topo.
-    //     marginTop:70
-
-    // },
-
-    camposPreencher:{
-        margin:10,
-        backgroundColor:"red"
-    },
 
     // Estilo do retângulo.
     retangulo:{
@@ -201,14 +171,39 @@ const estilos = StyleSheet.create({
 
     },
 
+    tituloContainer:{
+
+    },
+
+    subTituloContainer:{
+
+    },
+
+      camposPreencher:{
+      margin:10,
+      alignItems: "center",
+      marginTop: 20
+    },
+
     campoEmail:{
     width:"90%",
     marginTop:20
-},
+  },
 
-campoSenha:{
+  campoSenha:{
     width:"90%",
     marginTop:15
-}
+  },
+
+  input:{
+    margin:5,
+    backgroundColor:"#F3F4F6",
+    borderWidth:1,
+    borderColor:"DDDDDD",
+    borderRadius:5,
+    paddingHorizontal:12,
+    height:42,
+    fontSize:16
+  }
 
 })
