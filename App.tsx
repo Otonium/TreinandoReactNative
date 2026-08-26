@@ -1,15 +1,9 @@
-//============================================================
-//                  Importacoes
-//===================================================================
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 import  Login from './src/app/login';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Montserrat_400Regular, Montserrat_600SemiBold, Montserrat_700Bold, useFonts } from '@expo-google-fonts/montserrat';
 
-//===============================================================
-//                  Função Distribuida e padrão
-//=============================================================== 
 export default function App() {
 
   const[loaded] = useFonts({

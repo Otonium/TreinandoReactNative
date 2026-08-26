@@ -1,78 +1,83 @@
-// "{ Stack }" = estamos pegando especificamente o componente chamado Stack.
-// "expo-router" = pacote que fornece o sistema de rotas/navegação
-// usado neste projeto.
-import { Stack } from "expo-router"
+// ANTES DE PASSAR O APP.TSX:
+
+// import { Stack } from "expo-router"
+
+// export default function RootLayout() {
+//   return (
+//     // stack -> pilha de telas
+//     <Stack>
+//         {/*stack.screen -> cada item da pilha/cada tela */}
+//         {/*name -> o nome da pasta da tela
+//         name="login/index"*/}
+//         <Stack.Screen
+//             name="login/index"
+//             options={{
+//                 title:"login",
+//                 headerShown: false
+//             }}
+//         />
+//         <Stack.Screen
+//             name="listaOs/index"
+//             options={{
+//                 title:"Lista de OS"
+//                 
+//             }}
+//         />
+//     </Stack>
+//   )
+// }
 
 
-// "export" = permite que outro arquivo use o que foi criado aqui.
-//
-// "default" = diz que este é o principal item exportado deste arquivo.
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { 
+  Montserrat_400Regular, 
+  Montserrat_600SemiBold, 
+  Montserrat_700Bold, 
+  useFonts 
+} from '@expo-google-fonts/montserrat';
+import { AuthProvider } from '../contexts/AuthContext';
 
 export default function RootLayout() {
+  const [loaded] = useFonts({
+    Montserrat_400Regular,
+    Montserrat_600SemiBold,
+    Montserrat_700Bold,
+  });
 
+  if (!loaded) {
+    return null;
+  }
 
-  // "return" = devolve o conteúdo que o componente vai mostrar/executar.
-  // O RootLayout vai devolver um Stack.
   return (
+    <AuthProvider>
+      <SafeAreaProvider>
+        <StatusBar style="dark" />
+        <Stack>
+          <Stack.Screen
+            name="login/index"
+            options={{
+              title: "login",
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="detalhesOs/[id]"
+            options={{
+              title: "Detalhes da OS",
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="(tabs)"
+            options={{
+              headerShown: false,
+            }}
+          />
 
-
-    // <Stack> = abre o componente Stack.   
-    // Stack = sistema de navegação em formato de pilha de telas.
-    // As telas podem ser colocadas dentro dele através de <Stack.Screen>.
-    <Stack>
-
-
-      {/* 
-        Esse é um comentário JSX.
-
-        "Stack.Screen" representa uma tela/rota que será configurada
-        dentro do Stack.
-
-        "name" = informa o nome/caminho da rota.
-
-        "options" = configurações dessa tela.
-      */}
-
-
-      <Stack.Screen
-        name="login/index"
-        options={{
-          title: "login",
-          headerShown: false
-        }}
-      />
-
-
-      {/*
-        Segundo Stack.Screen.
-
-        name="listaOs/index"
-        = informa a rota da tela de lista de OS.
-
-        No seu projeto, isso corresponde a:
-
-        app/
-        └── listaOs/
-            └── index.tsx
-
-        title: "Lista de OS"
-        = define o título dessa tela.
-      */}
-      <Stack.Screen
-        name="listaOs/index"
-        options={{
-          title: "Lista de OS"
-        }}
-      />
-
-
-    {/* Fecha o componente Stack. */}
-    </Stack>
-
-
-  // Fecha o conteúdo do return.
-  )
-
-
-// Fecha a função RootLayout.
+        </Stack>
+      </SafeAreaProvider>
+    </AuthProvider>
+  );
 }
