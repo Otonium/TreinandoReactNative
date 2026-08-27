@@ -10,6 +10,7 @@ export default function DetalheOS() {
     const { id } = useLocalSearchParams<{ id: string }>();
     const { os, dataFormatada, osIdentificador } = useDetalheOS(id);
     const router = useRouter();
+
     return (
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.headerRow}>
@@ -29,13 +30,13 @@ export default function DetalheOS() {
                     <Text style={styles.date}>Criada em {dataFormatada}</Text>
 
                     {/* Item: Máquina / Equipamento */}
-                    {/* <View style={styles.infoRow}>
+                    <View style={styles.infoRow}>
                         <Entypo name="tools" size={24} color="#006FFF" style={styles.icon} />
                         <View>
-                            <Text style={styles.label}>Máquina / Equipamento</Text>
-                            <Text style={styles.value}></Text>
+                            <Text style={styles.label}>Fila de Atendimento</Text>
+                            <Text style={styles.value}>{os?.filaNome}</Text>
                         </View>
-                    </View> */}
+                    </View>
 
                     {/* Item: Local / Setor */}
                     <View style={styles.infoRow}>

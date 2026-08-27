@@ -22,6 +22,7 @@ export interface CriarOrdemServico{
     localizacaoId: number | string;
     descricao: string;
     imagem: ImagemUpload | null;
+    filaId: number
 }
 
 // NomeItem

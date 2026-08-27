@@ -3,11 +3,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "./cadastroOs.styles";
 import { Feather } from "@expo/vector-icons";
 import { Picker } from "@react-native-picker/picker";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useLocalizacao } from "../../../hooks/useLocalizacao";
 import { CriarOrdemServico, ImagemUpload } from "../../../@types";
 import { useOrdemServico } from "../../../hooks/useOrdemServico";
 import * as ImagePicker from "expo-image-picker";
+import { useFocusEffect } from "expo-router";
+import { useFila } from "../../../hooks/useFila";
 // const LOCAIS_SETORES = [
 //   { id: "1", nome: "Banheiro Masculino - Bloco B - 2º Andar" },
 //   { id: "2", nome: "Banheiro Feminino - Bloco B - 2º Andar" },
@@ -16,8 +18,16 @@ import * as ImagePicker from "expo-image-picker";
 //   { id: "5", nome: "Laboratório de Informática - Bloco A" },
 // ];
 
+// const fila =
+//       [
+//         { id: 1, nome: "Geral" },
+//         { id: 2, nome: "Suporte" },
+//         { id: 3, nome: "Manutenção" },
+//       ]
+
 export default function CadastroOs() {
   const locais = useLocalizacao();
+  const fila = useFila();
   //colocando as {}, vc direciona oq quer pegar desse hook, sem ele, vc pegaria tudo que retorna do hook
   const  {cadastrarOs}  = useOrdemServico();
 
@@ -25,6 +35,7 @@ export default function CadastroOs() {
   const [nomeItem, setNomeItem] = useState("");
   const [descricao, setDescricao] = useState("");
   const [localSelecionado, setLocalSelecionado] = useState<string>("");
+  const [filaSelecionada, setFilaSelecionada] = useState<string>("");
   const [imagem, setImagem] = useState<ImagemUpload | null>(null);
 
   // const [os, setOs] = useState<CriarOrdemServico>({
@@ -33,6 +44,9 @@ export default function CadastroOs() {
   //   localizacaoId: "",
   //   imagem: null
   // });
+
+
+  console.log(filaSelecionada)
 
   // 3. Junta tudo e envia
   async function handleSalvar() {
@@ -48,7 +62,10 @@ export default function CadastroOs() {
       localizacaoId: localSelecionado,
       descricao: descricao,
       imagem: imagem,
+      filaId: Number(filaSelecionada)
     };
+
+    console.log(novaOs);
 
     const sucesso = await cadastrarOs(novaOs);
 
@@ -57,6 +74,7 @@ export default function CadastroOs() {
       setNomeItem("");
       setLocalSelecionado("");
       setDescricao("");
+      setFilaSelecionada("");
       setImagem(null);
 
       Alert.alert("Cadastro realizado 😸", "OS criada com sucesso!");
@@ -184,6 +202,46 @@ export default function CadastroOs() {
                   <Picker.Item
                     label={`${local.nome} - ${local.andar}`}
                     value={local.localizacao_id}
+                  />
+                )
+                )}
+                {/* <Picker.Item
+                  label="Banheiro Feminino - Bloco B"
+                  value="banheiro_fem_b"
+                />
+                <Picker.Item label="Cozinha - Térreo" value="cozinha_terreo" />
+                <Picker.Item label="Almoxarifado" value="almoxarifado" /> */}
+              </Picker>
+            </View>
+            </View>
+          <View style={styles.inputGroup}>
+            <Text style={styles.inputLabel}>Fila *</Text>
+            <View style={styles.pickerContainer}>
+              <Picker
+                selectedValue={filaSelecionada}
+                onValueChange={(itemValue) => setFilaSelecionada(itemValue)}
+                dropdownIconColor="#666"
+                style={styles.picker}
+              >
+                <Picker.Item
+                  label="Selecione a fila de atendimento..."
+                  value=""
+                  color="#A0A0A0"
+                />
+                {/* {locais.map((local) => {
+                  const label = local.nome + " - " + local.andar;
+                  return(
+                    <Picker.Item
+                      label= {label}
+                      value={local.localizacao_id}
+                    />
+                  )
+                })} */}
+                {fila.map((item) => (
+                  <Picker.Item
+                    label={item.nome}
+                    value={item.fila_id}
+                    key={item.fila_id}
                   />
                 )
                 )}

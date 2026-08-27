@@ -19,9 +19,11 @@ export function useOrdemServico() {
     async function cadastrarOs(dados: CriarOrdemServico){
         try {
             const novaOs = await ordemServicoService.cadastrar(dados);
+
             // os nova + as os antigas
             //Spread ... -> 
             setOs((antigas) => [novaOs, ...antigas])
+            console.log("LOG DA REQUICAO DO USEOS"+novaOs.filaNome)
             return novaOs;
 
         } catch (error) {
@@ -35,6 +37,7 @@ export function useOrdemServico() {
 
     return {
         os,
-        cadastrarOs
+        cadastrarOs,
+        listarOs
     };
 }

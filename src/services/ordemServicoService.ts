@@ -21,6 +21,7 @@ export const ordemServicoService = {
         formData.append('NomeItem', dados.nomeItem);
         formData.append('LocalizacaoId', String(dados.localizacaoId));
         formData.append('Descricao', dados.descricao);
+        formData.append('filaId', String(dados.filaId));
 
         if (dados.imagem) {
             //uri -> caminho

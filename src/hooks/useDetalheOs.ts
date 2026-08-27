@@ -10,6 +10,8 @@ export function useDetalheOS(id: string) {
         try {
             const dados = await ordemServicoService.buscarPorId(id);
             setOs(dados)
+            console.log("requisicao da api de detalhe de os")
+            console.log(dados)
         } catch (error) {
             console.log("Não foi possível carregar os detalhes da ordem de serviço.")
         }

@@ -6,6 +6,8 @@ import CardOs from "../../../components/cardOs";
 import { useOrdemServico } from "../../../hooks/useOrdemServico";
 import { OrdemServico } from "../../../@types";
 import { useAuth } from "../../../contexts/AuthContext";
+import { useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 
 // const ordens = [
 //   {
@@ -79,7 +81,18 @@ export default function ListaOs() {
 
   const {usuario} = useAuth();
 
-  const {os} = useOrdemServico();
+  const {os, listarOs} = useOrdemServico();
+// O problema do useEffect comum: Só executa quando a tela "nasce" pela primeira vez. Se você for para o formulário de cadastro, criar uma OS e voltar para a listagem, o useEffect não roda de novo porque a tela já estava montada.
+
+// O que o useFocusEffect faz: Executa toda vez que a tela ganha o foco (quando o usuário entra ou volta para ela). É o hook ideal para atualizar listas, recarregar dados ou reiniciar animações.
+useFocusEffect(
+    // O que ele faz: O useCallback "guarda na memória" (memoriza) a definição da função e só a recria se alguma variável do array de dependências mudar.
+    
+    // Por que usar junto com useFocusEffect? O useFocusEffect exige que a função passada para ele seja estável. Se você passar uma função sem useCallback, ela será recriada a cada render, disparando o efeito em um loop constante.
+    useCallback(() => {
+      listarOs();
+    }, [])
+  );
   
   return (
     <SafeAreaView style={styles.safearea}>
